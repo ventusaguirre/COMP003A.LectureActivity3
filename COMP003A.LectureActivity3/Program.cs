@@ -1,4 +1,6 @@
-﻿namespace COMP003A.LectureActivity3
+﻿using System.ComponentModel.Design;
+
+namespace COMP003A.LectureActivity3
 {
     internal class Program
     {
@@ -20,6 +22,27 @@
             else { Console.WriteLine("Fall Term\n"); }
 
 
+            Console.Write("SECTION B - Campus Access Check\nEnter your age: ");
+            string userAge = Console.ReadLine(); int age = int.Parse(userAge);
+
+            Console.Write("Are you currently enrolled? (yes/no): ");
+            string enrolled = Console.ReadLine(); bool isEnrolled = (enrolled == "yes");
+
+            Console.Write("Do you have a valid student ID? (yes/no): ");
+            string studentId = Console.ReadLine(); bool hasStudentId = (studentId == "yes");
+
+            if (age >= 18)
+            {
+                if (isEnrolled && hasStudentId)
+                { Console.WriteLine("Campus Access Granted"); }
+                
+                else { Console.WriteLine("Campus Access Denied"); }
+            }
+            else if (age < 18)
+            { 
+                Console.WriteLine("Campus Access Denied"); 
+            }
+            
         }
     }
 }
