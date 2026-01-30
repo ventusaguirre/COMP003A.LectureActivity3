@@ -34,15 +34,37 @@ namespace COMP003A.LectureActivity3
             if (age >= 18)
             {
                 if (isEnrolled && hasStudentId)
-                { Console.WriteLine("Campus Access Granted"); }
+                { Console.WriteLine("Campus Access Granted\n"); }
                 
-                else { Console.WriteLine("Campus Access Denied"); }
+                else { Console.WriteLine("Campus Access Denied\n"); }
             }
             else if (age < 18)
             { 
-                Console.WriteLine("Campus Access Denied"); 
+                Console.WriteLine("Campus Access Denied\n"); 
             }
-            
+
+
+            Console.Write("SECTION C - Semester Code Lookup\nEnter a semester code (SP, SU, FA): ");
+            string semesterCode = Console.ReadLine();
+
+            switch (semesterCode)
+            {
+                case "SP":
+                    Console.WriteLine("Spring");
+                    break;
+
+                case "SU":
+                    Console.WriteLine("Summer");
+                    break;
+
+                case "FA":
+                    Console.WriteLine("Fall");
+                    break;
+
+                default: Console.WriteLine("Invalid semester code");
+                    break;
+
+            }
         }
     }
 }
